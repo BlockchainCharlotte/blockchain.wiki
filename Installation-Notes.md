@@ -2,3 +2,5 @@ Basic installation instruction can be found in the [https://github.com/Blockchai
 
 ## Running in a Virtual Environment
 
+Most folks recommend that you run applications in a ~virtual environment~; that is,
+
