@@ -1,6 +1,35 @@
-Basic installation instruction can be found in the [https://github.com/BlockchainCharlotte/blockchain/blob/master/README.md](README) file. But if you are somewhat new to Python, or if you run Windows, and especially if both are true, getting the blockchain running may be a little tricky. This document includes some tips that may help.
+Basic installation instruction can be found in the [https://github.com/BlockchainCharlotte/blockchain/blob/master/README.md](README) file. But if you are new to Python, or if you run Windows (and especially if both are true), getting the blockchain running may be a little tricky. This document includes some tips that may help.
 
-## Running in a Virtual Environment
+## Windows Issues
 
-Most folks recommend that you run applications in a ~virtual environment~; that is,
+The biggest issue with running Python apps in Windows usually involves how it was installed. Most reference books seem to recommend, or assume, that Python is installed in a directory like C:\python. But your installation may be different, probably depending on the Python version. It could be in C:\Program Files, or if installed with a non-administrative account, under your user account folder. For instance, my version was installed in c:\users\joe_000\appdata\local\programs\python\python36-32.
+
+Also, your installation may or may not have updated your systems's PATH environment variable. If it was not updated, then you can still run Python easily enough by using the Start menu or clicking on a python script in Explorer. But most installation instructions assume you will start a command shell
+
+
+## Virtual Environments
+
+It is recommended that you run applications in a *virtual environment*; that is, a sort of ad hoc copy of Python that only includes the packages you need to run the application. (For our blockchain, those packages include **flask** and **requests**.)
+
+By using a virtual environment, you avoid making any changes to the global set-up of your machine. You also avoid conflicts that can occur if applications depend on different versions of the same packages.
+
+## Running The Blockchain Natively
+
+On the other hand, if you don't run many applications on your machine, or you just installed it, you can get away with running the blockchain app in your native Python environment:
+
+1. Download or clone the repository
+2. Open a command shell and navigate to the repo folder.
+3. Install the pacjkages needed by the application:
+```pip install flask
+   pip install requests```
+
+## Using virtualenv
+
+## Using pipenv
+
+##Using Docker
+
+Docker takes a different approach. Instead of running the application in a virtual environment using your own installation of Python, it creates a separate, self-contained image of the application and everything it needs to run. Your machine doesn't even have to have Python installed, and even if it is installed, the Docker image is built from a base copy of Python, stored in a public Docker repository. The application runs off of that copy.
+
+In fact, the docker file included in our git clones the application repository
 
