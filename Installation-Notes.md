@@ -19,7 +19,7 @@ On the other hand, if you don't run many applications on your machine, or you ju
 
 1. Download or clone the repository
 2. Open a command shell and navigate to the repo folder.
-3. Install the pacjkages needed by the application:
+3. Install the packages needed by the application:
 ```
 pip install flask
 pip install requests
