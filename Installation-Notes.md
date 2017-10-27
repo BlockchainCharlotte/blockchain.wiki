@@ -31,7 +31,7 @@ python blockchain.py
 ```
 And/or, in Windows:
 ```
-python blockchain.py
+py blockchain.py
 ```
 To run multiple nodes
 
@@ -43,12 +43,21 @@ To create a virtual environment using virtualenv, start a command shell, navigat
 ```
 virtualenv env
 ```
-This creates a folder called *env* in your repo; it is where the files needed to support your VM are stored.
-Then, you 'activate' your VM by running the activate batch file in the scripts folder under env:
+This creates a folder called *env* in your repo; it is where the files needed to support your VM are stored, including a separate of the python executable and the pip installer.
+
+Then, you 'activate' your VM by running the *activate* batch file in the scripts folder under env. In Windows:
 ```
-bin
+scripts\activate
+```
+You know your VM is activated when you see its name (env) in front of your command prompt. Now you can install the flask and requests packages just as described above, but they will exist only within your virtual environment.
 
 ## Using pipenv
+
+pipenv is similar to virtualenv, with some key differences:
+- the files needed to support the VM are stored in your user folder instead of the repo folder
+- the repo folder will now include two files, Pipfile and Pipfile.lock
+
+The Pipfile describes the packages that are needed
 
 ## Using Docker
 
