@@ -2,9 +2,9 @@ Basic installation instruction can be found in the [https://github.com/Blockchai
 
 ## Windows Issues
 
-The biggest issue with running Python apps in Windows usually involves how it was installed. Most reference books seem to recommend, or assume, that Python is installed in a directory like C:\python. But your installation may be different, probably depending on the Python version. It could be in C:\Program Files, or if installed with a non-administrative account, under your user account folder. For instance, my version was installed in c:\users\joe_000\appdata\local\programs\python\python36-32.
+The biggest issue with running Python apps in Windows usually involves how it was installed. Most reference books  recommend, or assume, that Python is installed in a directory like C:\python. But your installation may be different, probably depending on the Python version. It could be in C:\Program Files, or if installed with a non-administrative account, under your user account folder. For instance, my version was installed in c:\users\joe_000\appdata\local\programs\python\python36-32.
 
-Also, your installation may or may not have updated your systems's PATH environment variable. If it was not updated, then you can still run Python easily enough by using the Start menu or clicking on a python script in Explorer. But most installation instructions assume you will start a command shell
+Also, your installation may or may not have updated your systems's PATH environment variable. If it was not updated, then you can still run Python easily enough by using the Start menu, typing `py` in a command shell or clicking on a python script in Explorer. But most installation instructions assume you will start a command shell, navigate to your project directory, then use pip,  or pipenv. 
 
 
 ## Virtual Environments
@@ -35,6 +35,8 @@ python blockchain.py
 
 
 ## Using virtualenv
+
+These days, virtualenv has been superseded by pipenv, which is in some ways easier to use. But many books, online tutorials, and so on were written before 
 
 ## Using pipenv
 
