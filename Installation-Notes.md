@@ -55,15 +55,30 @@ You know your VM is activated when you see its name (env) in front of your comma
 
 pipenv is similar to virtualenv, with some key differences:
 - the files needed to support the VM are stored in your user folder instead of the repo folder
-- the repo folder will now include two files, Pipfile and Pipfile.lock
+- two files, Pipfile and Pipfile.lock, are used to indicate what packages are installed as part of the VM
 
-The Pipfile describes the packages that are needed
+The Pipfile is created if needed by pipenv, but if it already exists, as it does in our repo, it will be used to automatically install the packages needed by the application.
+
+To use pipenv, follow the instructions in our README file.
 
 ## Using Docker
 
 Docker takes a different approach. Instead of running the application in a virtual environment using your own installation of Python, it creates a separate, self-contained image of the application and everything it needs to run. Your machine doesn't even have to have Python installed, and even if it is installed, the Docker image is built from a base copy of Python, stored in a public Docker repository. The application runs off of that copy.
 
-In fact, the docker file included in our git clones the application repository from our repo on github, so it isn't even necessary to clone it first on your machine.
+In fact, the docker file included in our git clones the application repository from our repo on github, so it isn't even necessary to clone it first on your machine. 
 
-Even so, making this work on a Windows machine is a significant undertaking.
+Even so, making this work on a Windows machine is not a trivial undertaking. 
 
+First, you must install Docker, but the native Windows client only runs on Windows 10 Enterprise or Pro editions. Many Windows 10 users run the Home edition, so if that is what you have, or if you have an earlier version of Windows, you must install the **Docker Toolbox** instead.
+
+Second, the Dockerfile is configured to build the image by cloning the Github repository. Since our repo is a fork of an earlier blockchain app, the the Dockerfile we have referenced that earlier chain. It so happens that that application has an error, and will not run.
+
+We have fixed our copy of the Dockerfile to reference our own repository, but if you have previously cloned the repo, be sure to refresh your copy to get the most up to date Dockerfile (which is actually the only file you need from our repo to create a Docker image).
+
+Keep in mind that even with the updated Dockerfile, the Docker image will be based on the online repo. If you have made changes to your local copy the Dockerfile will ignore them, unless you modify the Dockerfile to clone your local version.
+
+Third, using Docker is not very practical when you want to test or debug changes to the app. Each change will require you to destroy the Docker container that runs the image and build a new one.
+
+Fourth, on Windows at least, Docker images run on a virtual Linux machine that is assigned its own IP address, just as if it is a separate machine attached to your router. What this means is that you can't get to its web server using localhost, or 127.0.0.1. It will probably be an address starting with 192.168. To figure out what this address is, you will need to run the Kitematic application that comes with the Docker Toolbox. (I'm not sure how this works if you have the native Docker Windows client.)
+
+Docker is actually very interesting technology, and is likely to have a significant impact on the way software is packaged and distributed. Once our blockchain is advanced enough to deploy on a large number of nodes, Docker will probably be the best way to distribute it. If you have an interest in Docker, it is worth using our blockchain to experiment with it. But if your primary interest is in developing the code, or tweaking it to understand how it works, pipenv will be much easier to deal with.
