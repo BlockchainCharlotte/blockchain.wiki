@@ -26,8 +26,13 @@ pip install requests
 ```
 4. Then you can run the app:
 ```
-python (or py) blockchain.py
+python blockchain.py
 ```
+And/or, in Windows:
+```
+python blockchain.py
+```
+
 
 ## Using virtualenv
 
