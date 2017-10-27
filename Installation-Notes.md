@@ -38,9 +38,11 @@ python blockchain.py
 
 ## Using pipenv
 
-##Using Docker
+## Using Docker
 
 Docker takes a different approach. Instead of running the application in a virtual environment using your own installation of Python, it creates a separate, self-contained image of the application and everything it needs to run. Your machine doesn't even have to have Python installed, and even if it is installed, the Docker image is built from a base copy of Python, stored in a public Docker repository. The application runs off of that copy.
 
-In fact, the docker file included in our git clones the application repository
+In fact, the docker file included in our git clones the application repository from our repo on github, so it isn't even necessary to clone it first on your machine.
+
+Even so, making this work on a Windows machine is a significant undertaking.
 
