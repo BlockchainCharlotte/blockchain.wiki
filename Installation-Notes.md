@@ -27,6 +27,7 @@ pip install requests
 4. Then you can run the app:
 ```
 python (or py) blockchain.py
+```
 
 ## Using virtualenv
 
