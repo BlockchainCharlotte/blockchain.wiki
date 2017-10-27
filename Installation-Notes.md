@@ -33,7 +33,7 @@ And/or, in Windows:
 ```
 py blockchain.py
 ```
-To run multiple nodes
+To run multiple nodes, just spawn a new command shell or two, and repeat the python command with different ports (e.g., ` -p 5001)
 
 ## Using virtualenv
 
