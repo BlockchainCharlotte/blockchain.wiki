@@ -4,8 +4,9 @@ Basic installation instruction can be found in the [https://github.com/Blockchai
 
 The biggest issue with running Python apps in Windows usually involves how it was installed. Most reference books  recommend, or assume, that Python is installed in a directory like C:\python. But your installation may be different, probably depending on the Python version. It could be in C:\Program Files, or if installed with a non-administrative account, under your user account folder. For instance, my version was installed in c:\users\joe_000\appdata\local\programs\python\python36-32.
 
-Also, your installation may or may not have updated your systems's PATH environment variable. If it was not updated, then you can still run Python easily enough by using the Start menu, typing `py` in a command shell or clicking on a python script in Explorer. But most installation instructions assume you will start a command shell, navigate to your project directory, then use pip,  or pipenv. 
+Also, your installation may or may not have updated your systems's PATH environment variable. If it was not updated, then you can still run Python easily enough by using the Start menu, typing `py` in a command shell, or clicking on a python script in Explorer. But most installation instructions assume you will start a command shell, navigate to your project directory, then use pip, virtualenv, or pipenv to install packages. If your path doesn't include the location of these files (in the scripts folder, under the folder that has the python.exe file), they won't run.
 
+Fix this by adding the scripts folder to your PATH variable.
 
 ## Virtual Environments
 
@@ -32,11 +33,20 @@ And/or, in Windows:
 ```
 python blockchain.py
 ```
-
+To run multiple nodes
 
 ## Using virtualenv
 
-These days, virtualenv has been superseded by pipenv, which is in some ways easier to use. But many books, online tutorials, and so on were written before 
+These days, virtualenv has been superseded by pipenv, which is in some ways easier to use. But you will often encounter references to virtualenv in books, tutorials, and so on.
+
+To create a virtual environment using virtualenv, start a command shell, navigate to your local copy of the blockchain repo, and enter
+```
+virtualenv env
+```
+This creates a folder called *env* in your repo; it is where the files needed to support your VM are stored.
+Then, you 'activate' your VM by running the activate batch file in the scripts folder under env:
+```
+bin
 
 ## Using pipenv
 
