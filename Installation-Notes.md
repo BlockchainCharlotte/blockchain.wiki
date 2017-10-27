@@ -24,6 +24,9 @@ On the other hand, if you don't run many applications on your machine, or you ju
 pip install flask
 pip install requests
 ```
+4. Then you can run the app:
+```
+python (or py) blockchain.py
 
 ## Using virtualenv
 
