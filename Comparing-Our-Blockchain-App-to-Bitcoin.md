@@ -16,7 +16,9 @@ We do have an essentially workable blockchain, in the sense that it will hold da
 
     Our blockchain is linked with hashes of the entire contents of each block, including their transactions. This will work fine for now, but eventually we will implement Merkle trees for our transactions; otherwise the clocks will become too unwieldy.
 
-3. Our consensus algorithm works by fetching the entire chain from each node, and checking its length. If a node receives a chain that is longer than its own current chain, it will adopt the longer chain in its entirety. But the chains we receive are not validated, so it would be trivial for a dishonest node to replace the entire chain. Eventually, our blockchain nodes will only receive entire chains when they need to instantiate a copy of the chain. To achieve consensus, they will receive candidate blocks from each other, validate them and the transactions they contain, and use them to extend their existing copies of the chain.
+3. Our consensus algorithm works by fetching the entire chain from each node, and checking its length. If a node receives a chain that is longer than its own current chain, it will adopt the longer chain in its entirety. But the chains we receive are not validated, so it would be trivial for a dishonest node to replace the entire chain. 
+
+    Eventually, our blockchain nodes will only receive entire chains when they need to instantiate a copy of the chain. To achieve consensus, they will receive candidate blocks from each other, validate them and the transactions they contain, and use them to extend their existing copies of the chain.
 
 
 ## Transactions
