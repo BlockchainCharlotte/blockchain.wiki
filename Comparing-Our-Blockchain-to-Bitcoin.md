@@ -1,6 +1,6 @@
 As we develop our blockchain, it is useful to consider how it compares to a public blockchain like Bitcoin. There are thousands of variations on the Bitcoin protocol, and thousands more to come. But it is the most well-established and tested. Here is I will list some of the foundational elements of the protocol, and how well our blockchain does or doesn’t compare to it.
 
-##The Blockchain
+## The Blockchain
 
 We do have an essentially workable blockchain, in the sense that it will hold data, and can be passed around from node to node. But it is missing at least three key features:
 
@@ -19,21 +19,21 @@ Our blockchain is linked with hashes of the entire contents of each block, inclu
 3. Our consensus algorithm works by fetching the entire chain from each node, and checking its length. If a node receives a chain that is longer than its own current chain, it will adopt the longer chain in its entirety. But the chains we receive are not validated, so it would be trivial for a dishonest node to replace the entire chain. Eventually, our blockchain nodes will only receive entire chains when they need to instantiate a copy of the chain. To achieve consensus, they will receive candidate blocks from each other, validate them and the transactions they contain, and use them to extend their existing copies of the chain.
 
 
-##Transactions
+## Transactions
 
 1. Currently transactions are not validated. We must implement the ability to verify that senders are authorized to send the amounts specified in the transactions. This requires inspecting the entire chain to maintain a running list of unspent outputs.
 
 2. Our application supports only a single transaction type: sending amounts from A to B, or some combination of A’s to some combination of B’s. Protocols like Bitcoin and Ethereum support the use of smart contracts, which are essentially small programs embedded into the transaction that execute based on specific conditions.
 
-##Persistent Storage
+## Persistent Storage
 
 Our application has no storage capability, which means that if a node is stopped, all of its data in memory is lost. In theory, a node can recover the latest blockchain from other nodes, but it has no knowledge of other nodes unless someone registers them manually. 
 
-##Gossip Protocol
+## Gossip Protocol
 
 Our application has limited capability to keep individual nodes in sync with each other. Critically, nodes lack the ability to broadcast newly mined blocks to other nodes. There is also no ability to discover other nodes, broadcast unconfirmed transactions, identify neighboring nodes, or determine whether a particular node has gone offline.
 
-##Wallet Software
+## Wallet Software
 
 Nodes can receive new transactions, but a practical application would provide wallet software that allows users to generate public/private keys and keep up with their coins, which are often distributed among several addresses. It would also provide a user-friendly way to format and inject transactions into the system. Wallets also need the ability to query the blockchain for existing transactions, so that it can determine available balances.
 
