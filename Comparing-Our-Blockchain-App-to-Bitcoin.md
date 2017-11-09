@@ -14,7 +14,7 @@ We do have an essentially workable blockchain, in the sense that it will hold da
 
 2. In Bitcoin, only the block headers are used to create the hashes that link blocks together, but those headers contain a hashed representation of their transactions (this is called a Merkle root; actual transactions are organized into a Merkle tree).  This method allows the transactions to be physically stored ‘off-chain’ while maintaining their immutability: any change to a transaction would result in a different Merkle root in its containing block’s header. 
 
-    Our blockchain is linked with hashes of the entire contents of each block, including their transactions. This will work fine for now, but eventually we will implement Merkle trees for our transactions; otherwise the clocks will become too unwieldy.
+    Our blockchain is linked with hashes of the entire contents of each block, including their transactions. This will work fine for now, but eventually we will implement Merkle trees for our transactions; otherwise the blocks will become too unwieldy.
 
 3. Our consensus algorithm works by fetching the entire chain from each node, and checking its length. If a node receives a chain that is longer than its own current chain, it will adopt the longer chain in its entirety. But the chains we receive are not validated, so it would be trivial for a dishonest node to replace the entire chain. 
 
